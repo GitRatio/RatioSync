@@ -1,8 +1,12 @@
 # iSyncLocal
 
-Local camera-roll backups from your iPhone to a folder on your PC.
+**Fast local iPhone photo & video backup to Windows over USB.**
 
-Plug in every few days → index both sides → copy **only what is new**. No cloud, no PhotoSync Wi‑Fi dance, no wiping your existing archive.
+Plug in your iPhone → iSyncLocal indexes your phone **and** your backup folder → copies **only what’s new**. No cloud. No slow Wi‑Fi photo apps. No wiping your existing archive.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows-0078D6.svg)](https://github.com/pashza/isynclocal/releases)
+[![Release](https://img.shields.io/github/v/release/pashza/isynclocal?include_prereleases)](https://github.com/pashza/isynclocal/releases)
 
 ```text
 2026_07_03_19_36_IMG_0706.HEIC
@@ -10,151 +14,103 @@ Plug in every few days → index both sides → copy **only what is new**. No cl
 2026_07_03_19_36_IMG_0706.AAE
 ```
 
-## Why
+## Who it’s for
 
-Most “easy” options are either slow (Wi‑Fi photo apps), opaque (iTunes/Photos libraries), or fragile (Explorer MTP copy). iSyncLocal does one job well:
+You want a simple habit: plug the phone in every few days and get a **folder of originals** on disk — HEIC, MOV, Live Photos — named by capture time. You don’t want PhotoSync crawling Wi‑Fi forever, and you don’t want Window Explorer MTP hanging on a huge library.
 
-1. Talk to the phone over Apple’s USB stack (AFC)
-2. List what is already in your destination folder
-3. Copy the **diff** (missing or wrong-size files only)
-4. Resume if the cable gets yanked mid-run
+## Quick start (Windows)
 
-Existing files in the destination are **never deleted**.
+1. Download **`iSyncLocal.exe`** from [Releases](https://github.com/pashza/isynclocal/releases)
+2. Double-click → **USB setup** once (accept UAC; then you can close iTunes)
+3. Choose a destination folder → **Save**
+4. Unlock the iPhone, tap **Trust This Computer** if asked
+5. Click **Sync now** (or **Start watching** for auto-sync on plug-in)
+
+That’s it. Next time, only the **diff** is copied.
+
+## Why not …?
+
+| Approach | Pain | iSyncLocal |
+|----------|------|------------|
+| PhotoSync / Wi‑Fi apps | Slow, flaky, always “checking” | USB (optional Apple Wi‑Fi later) |
+| File Explorer MTP | Drops, 0-byte files, huge libraries hang | Apple AFC via Mobile Device Support |
+| iTunes / Photos library | Opaque DB, hard to relocate files | Plain folder of files you own |
+| Full re-copy tools | Waste time re-transferring everything | Indexes both sides; skips matches |
 
 ## Features
 
-- **Diff sync** — indexes phone DCIM + destination; skips name+size matches
-- **Progress** — CLI progress bar and GUI progress bar
-- **Resume** — reconnects after USB drops; state in `destination/.iphonephotosync/state.json`
-- **Standalone USB** — classic Apple Mobile Device Service (no iTunes window required after one-time setup)
-- **Watch mode** — auto-sync when you plug in
-- **Optional Wi‑Fi** — Apple’s network usbmux transport (`--wifi`), if Wi‑Fi sync was enabled once via iTunes/Finder
-- **Originals kept** — HEIC / MOV / AAE as on device (no forced JPEG conversion)
+- **Diff backup** — indexes phone DCIM + destination; skips same name + size
+- **Never deletes** your existing backup folder contents
+- **Resume** — USB unplugged mid-run? Plug back in and continue
+- **Progress** — GUI + CLI progress while indexing and copying
+- **Watch mode** — sync automatically when the phone is connected
+- **Standalone USB** — no iTunes window needed after one-time driver/service setup
+- **Original quality** — keeps HEIC / MOV / AAE (no forced JPEG conversion)
+- **Optional `--wifi`** — Apple’s own network usbmux (after enabling Wi‑Fi sync once in iTunes/Finder)
 
-## Requirements (Windows)
+## How the diff works
 
-| Need | Notes |
-|------|--------|
-| USB cable + Trust | Unlock phone, tap **Trust This Computer** once |
-| Apple Mobile Device Support | One-time via **USB setup** in the app (UAC). Then iTunes can stay closed. |
-| On-device photos | iCloud *Optimize iPhone Storage* originals that are not downloaded will not appear over USB |
-| Python 3.11+ | Only if running from source — **not needed** for the EXE |
-
-## Download (Windows EXE)
-
-Grab the latest `iSyncLocal.exe` from [Releases](https://github.com/pashza/isynclocal/releases).
-
-1. Double-click `iSyncLocal.exe`
-2. **USB setup** once (accept UAC)
-3. Pick a destination folder → **Save**
-4. Plug in iPhone → **Sync now** (or **Start watching**)
-
-Rebuild from source:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\build-exe.ps1
+```text
+Phone DCIM  ──index──┐
+                     ├── name + size compare ──► copy only missing / bad files
+Backup folder ───────┘
 ```
 
-## Install from source (developers)
+| Situation | Result |
+|-----------|--------|
+| Already on disk, same size | Skip |
+| Missing | Copy |
+| Empty / wrong size | Re-copy |
+| New empty folder | Full export |
+| Cable yanked | Resume later; finished files stay skipped |
+
+## What gets copied
+
+Photos and videos from the iPhone **camera roll (`/DCIM`)**: HEIC, JPG, PNG, MOV, MP4, DNG, Live Photo pairs, and `.AAE` edit sidecars when present.
+
+**Not included:** PhotoSync-style baked `_edited` renders (USB can’t run Photos APIs). iCloud-optimized photos that aren’t downloaded to the phone won’t appear over USB either.
+
+## Install from source
 
 ```powershell
 git clone https://github.com/pashza/isynclocal.git
 cd isynclocal
 python -m pip install -e .
 iphonephotosync setup
-iphonephotosync doctor
-```
-
-## Usage
-
-### GUI
-
-```powershell
 iphonephotosync gui
-# or double-click iSyncLocal.exe
 ```
-
-Pick a destination → **Sync now**, or **Start watching** for plug-and-sync.
 
 ### CLI
 
 ```powershell
-# First sync (saves destination in config)
 iphonephotosync sync --dest "D:\Photos\iPhone"
-
-# Later: only the diff
-iphonephotosync sync
-
-# Auto when cable is plugged in
 iphonephotosync watch --dest "D:\Photos\iPhone"
-
-# Optional: allow Apple Wi-Fi sync transport
-iphonephotosync sync --wifi
+iphonephotosync sync --wifi          # optional Apple Wi-Fi transport
+iphonephotosync doctor               # USB / driver health check
 ```
 
 Config: `%USERPROFILE%\.iphonephotosync\config.toml`
 
-## How the diff works
-
-```text
-Phone DCIM  ──index──┐
-                     ├── compare name + size ──► copy only missing / corrupt
-Destination folder ──┘
-```
-
-| Situation | Behavior |
-|-----------|----------|
-| File already in dest with same size | **Skip** |
-| Missing from dest | **Copy** |
-| Present but size 0 / wrong | **Re-copy** (replace bad file) |
-| New empty destination | **Full export** |
-| USB unplugged mid-run | Reconnect & **resume**; finished files stay skipped |
-
-Resume metadata lives at:
-
-```text
-<destination>/.iphonephotosync/state.json
-```
-
-The destination folder itself is also the source of truth: anything already complete (correct size) is never re-copied.
-
-## Wi‑Fi sync (optional)
-
-Apple can expose the same usbmux channel over Wi‑Fi after you enable **Sync with this iPhone over Wi‑Fi** once in iTunes / Finder (USB pairing required the first time).
+### Build the EXE yourself
 
 ```powershell
-iphonephotosync sync --wifi
+powershell -ExecutionPolicy Bypass -File scripts\build-exe.ps1
+# → dist\iSyncLocal.exe
 ```
 
-Notes:
-
-- Prefer USB for large / first backups (faster, more reliable)
-- Phone and PC must be on the same network; phone unlocked helps
-- This is **not** PhotoSync’s proprietary Wi‑Fi protocol — it is Apple’s own network usbmux
-
-## What is copied
-
-| Included | Notes |
-|----------|--------|
-| Photos / videos in `/DCIM` | HEIC, JPG, PNG, MOV, MP4, DNG, … |
-| Live Photos | Still + `.MOV` (two files) |
-| `.AAE` | Edit sidecars when present |
-| Quality | Originals — no HEIC→JPEG / HEVC→H264 |
-
-**Not included:** PhotoSync-style baked `_edited` renders (those need on-device Photos APIs). USB exposes DCIM originals (+ AAE).
-
 ## Troubleshooting
+
+| Problem | Fix |
+|---------|-----|
+| App can’t see the iPhone | Unlock phone, Trust PC, run **USB setup**, try another cable/port |
+| Only works while iTunes is open | Run **USB setup** once (installs Apple Mobile Device Service) |
+| Trust dialog every time | Trust once; if stuck: iPhone → Reset Location & Privacy, then Trust again |
+| Missing recent photos | Open them on the phone so iCloud downloads originals onto the device |
+| Transfer interrupted | Sync again — completed files are skipped automatically |
 
 ```powershell
 iphonephotosync doctor
 ```
-
-| Symptom | Fix |
-|---------|-----|
-| Needs iTunes open | Run **USB setup** / `iphonephotosync setup` once, then close iTunes |
-| Trust every time | Accept Trust once; pair record under `%USERPROFILE%\.pymobiledevice3`. If stuck: iPhone → Reset Location & Privacy, Trust again |
-| USB drop mid-copy | Replug and sync again — finished files are skipped |
-| Missing recent shots | Open them on the phone so iCloud downloads originals |
 
 ## Development
 
@@ -165,4 +121,8 @@ python -m pytest
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT — free to use, fork, and share. See [LICENSE](LICENSE).
+
+---
+
+**Keywords:** iPhone photo transfer Windows, USB photo backup, HEIC backup, camera roll export, PhotoSync alternative, iTunes photo import alternative, local iPhone sync

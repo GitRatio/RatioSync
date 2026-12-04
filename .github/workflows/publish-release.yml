@@ -14,15 +14,17 @@ jobs:
     runs-on: windows-latest
     env:
       GH_TOKEN: ${{ github.token }}
+      PUBLISH_RUN_ID: ${{ inputs.run_id }}
     steps:
       - name: Validate source build and draft release
         shell: pwsh
         run: |
-          $build = gh api 'repos/${{ github.repository }}/actions/runs/${{ inputs.run_id }}' | ConvertFrom-Json
+          if ($env:PUBLISH_RUN_ID -notmatch '^\d+$') { throw 'Build run ID must be numeric.' }
+          $build = gh api "repos/${{ github.repository }}/actions/runs/$env:PUBLISH_RUN_ID" | ConvertFrom-Json
           if ($LASTEXITCODE -ne 0) { throw 'Cannot read build metadata.' }
           if ($build.conclusion -ne 'success' -or $build.head_sha -ne 'f987b1e5b7082df2e28be6307146d0a1e18404a8') { throw 'Build did not pass for the approved RatioSync 1.0.0 source commit.' }
-          $release = gh api 'repos/${{ github.repository }}/releases/tags/v1.0.0' | ConvertFrom-Json
-          if ($LASTEXITCODE -ne 0 -or -not $release.draft -or $release.target_commitish -ne $build.head_sha) { throw 'Expected the matching draft release.' }
+          $release = gh api 'repos/${{ github.repository }}/releases/469787738' | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or -not $release.draft -or $release.tag_name -ne 'v1.0.0' -or $release.target_commitish -ne $build.head_sha) { throw 'Expected the matching draft release.' }
       - uses: actions/download-artifact@v4
         with:
           name: RatioSync-Windows
@@ -42,5 +44,26 @@ jobs:
             if ($actual -ne $entry[0].ToLowerInvariant()) { throw "Checksum mismatch for $($entry[1])" }
             Write-Host "Verified $($entry[1])"
           }
-          gh release upload v1.0.0 release/RatioSync-Setup.exe release/RatioSync-1.0.0-windows-x64.zip release/RatioSync-source.zip release/RatioSync-SHA256SUMS.txt --repo '${{ github.repository }}' --clobber
-          if ($LASTEXITCODE -ne 0) { throw 'Release upload failed.' }
+      - name: Upload to the validated draft by its exact release ID
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const crypto = require('crypto');
+            const {owner, repo} = context.repo;
+            const release_id = 469787738;
+            const names = ['RatioSync-source.zip','RatioSync-1.0.0-windows-x64.zip','RatioSync-Setup.exe','RatioSync-SHA256SUMS.txt'];
+            for (const name of names) {
+              const data = fs.readFileSync(`release/${name}`);
+              const expected = 'sha256:' + crypto.createHash('sha256').update(data).digest('hex');
+              const assets = await github.paginate(github.rest.repos.listReleaseAssets, {owner,repo,release_id,per_page:100});
+              const existing = assets.find(asset => asset.name === name);
+              if (existing && existing.state === 'uploaded' && existing.digest === expected) {
+                core.info('Verified existing ' + name);
+                continue;
+              }
+              if (existing) await github.rest.repos.deleteReleaseAsset({owner,repo,asset_id:existing.id});
+              const result = await github.rest.repos.uploadReleaseAsset({owner,repo,release_id,name,data,headers:{'content-type':'application/octet-stream','content-length':data.length}});
+              if (result.data.digest !== expected || result.data.size !== data.length) throw new Error('Uploaded hash mismatch: ' + name);
+              core.info('Uploaded and verified ' + name);
+            }

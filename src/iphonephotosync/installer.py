@@ -58,8 +58,8 @@ def create_shortcut(executable: Path) -> None:
 def run_installer() -> None:
     root = tk.Tk()
     root.title("RatioSync • Setup")
-    root.geometry("780x630")
-    root.minsize(760, 610)
+    root.geometry("780x720")
+    root.minsize(760, 700)
     apply_theme(root)
     logo = logo_image(root)
     root.iconphoto(True, logo)

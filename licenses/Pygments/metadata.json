@@ -1,0 +1,13 @@
+{
+  "name": "Pygments",
+  "version": "2.21.0",
+  "license": "BSD-2-Clause",
+  "project_urls": [
+    "Homepage, https://pygments.org",
+    "Documentation, https://pygments.org/docs",
+    "Source, https://github.com/pygments/pygments",
+    "Bug Tracker, https://github.com/pygments/pygments/issues",
+    "Changelog, https://github.com/pygments/pygments/blob/master/CHANGES"
+  ],
+  "source_metadata": "https://pypi.org/pypi/Pygments/2.21.0/json"
+}

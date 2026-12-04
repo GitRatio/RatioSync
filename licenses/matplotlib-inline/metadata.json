@@ -1,0 +1,9 @@
+{
+  "name": "matplotlib-inline",
+  "version": "0.2.2",
+  "license": "BSD-3-Clause",
+  "project_urls": [
+    "Homepage, https://github.com/ipython/matplotlib-inline"
+  ],
+  "source_metadata": "https://pypi.org/pypi/matplotlib-inline/0.2.2/json"
+}

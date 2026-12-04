@@ -1,0 +1,10 @@
+{
+  "name": "prompt_toolkit",
+  "version": "3.0.53",
+  "license": "",
+  "project_urls": [
+    "Homepage, https://github.com/prompt-toolkit/python-prompt-toolkit",
+    "Documentation, https://python-prompt-toolkit.readthedocs.io/en/stable/"
+  ],
+  "source_metadata": "https://pypi.org/pypi/prompt_toolkit/3.0.53/json"
+}

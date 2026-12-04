@@ -1,0 +1,11 @@
+{
+  "name": "termcolor",
+  "version": "3.3.0",
+  "license": "MIT",
+  "project_urls": [
+    "Changelog, https://github.com/termcolor/termcolor/releases",
+    "Homepage, https://github.com/termcolor/termcolor",
+    "Source, https://github.com/termcolor/termcolor"
+  ],
+  "source_metadata": "https://pypi.org/pypi/termcolor/3.3.0/json"
+}

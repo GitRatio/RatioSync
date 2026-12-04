@@ -103,7 +103,10 @@ class AfcClient:
             await self._afc.fclose(handle)
 
     async def close(self) -> None:
-        await self._afc.__aexit__(None, None, None)
+        try:
+            await self._afc.__aexit__(None, None, None)
+        finally:
+            await self._afc.lockdown.close()
 
 
 async def list_connected_udids(*, allow_wifi: bool = False) -> list[str]:
@@ -212,12 +215,15 @@ async def _connect_once(udid: str | None, *, allow_wifi: bool = False) -> AfcCli
         udid, preferred, pair_folder, allow_wifi=allow_wifi
     )
 
-    raw_name = await lockdown.get_value(key="DeviceName")
-    device_name = raw_name if isinstance(raw_name, str) else lockdown.display_name
-
-    afc = AfcService(lockdown)
-    await afc.__aenter__()
-    return AfcClient(afc, device_name=device_name, udid=udid)
+    try:
+        raw_name = lockdown.all_values.get("DeviceName")
+        device_name = raw_name if isinstance(raw_name, str) else lockdown.display_name
+        afc = AfcService(lockdown)
+        await afc.__aenter__()
+        return AfcClient(afc, device_name=device_name, udid=udid)
+    except BaseException:
+        await lockdown.close()
+        raise
 
 
 async def _create_lockdown(
@@ -277,6 +283,7 @@ async def _stat_all(
     concurrency: int,
     on_progress: Callable[[int], None] | None,
 ) -> list[tuple[int, datetime] | None]:
+    concurrency = max(1, min(int(concurrency), 8))
     semaphore = asyncio.Semaphore(concurrency)
     completed = 0
     lock = asyncio.Lock()
@@ -311,4 +318,10 @@ async def _stat_all(
                 on_progress(n)
             return size, mtime
 
-    return list(await asyncio.gather(*(one(path) for path in paths)))
+    results: list[tuple[int, datetime] | None] = [None] * len(paths)
+    iterator = iter(enumerate(paths))
+    async def worker() -> None:
+        for index, path in iterator:
+            results[index] = await one(path)
+    await asyncio.gather(*(worker() for _ in range(max(1, min(concurrency, len(paths))))))
+    return results

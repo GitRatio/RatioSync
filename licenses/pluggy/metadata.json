@@ -1,0 +1,14 @@
+{
+  "name": "pluggy",
+  "version": "1.7.0",
+  "license": "MIT",
+  "project_urls": [
+    "Homepage, https://github.com/pytest-dev/pluggy",
+    "Documentation, https://pluggy.readthedocs.io/",
+    "Changelog, https://pluggy.readthedocs.io/en/latest/changelog.html",
+    "Repository, https://github.com/pytest-dev/pluggy",
+    "Issues, https://github.com/pytest-dev/pluggy/issues",
+    "Funding, https://tidelift.com/subscription/pkg/pypi-pluggy"
+  ],
+  "source_metadata": "https://pypi.org/pypi/pluggy/1.7.0/json"
+}

@@ -1,128 +1,92 @@
-# iSyncLocal
+# RatioSync
 
-**Fast local iPhone photo & video backup to Windows over USB.**
+<p align="center"><img src="assets/RatioSync-logo-256.png" width="150" alt="RatioSync violet R and mint sync loop logo"></p>
 
-Plug in your iPhone → iSyncLocal indexes your phone **and** your backup folder → copies **only what’s new**. No cloud. No slow Wi‑Fi photo apps. No wiping your existing archive.
+**Your iPhone. Your originals. Your drive.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows-0078D6.svg)](https://github.com/pashza/isynclocal/releases)
-[![Release](https://img.shields.io/github/v/release/pashza/isynclocal?include_prereleases)](https://github.com/pashza/isynclocal/releases)
+RatioSync is an independent Windows app for exporting original iPhone camera-roll
+photos and videos to a folder you control. Includes a themed desktop dashboard,
+automatic USB connection detection, local iPhone details and a guided Apple USB
+setup assistant. No account or photo upload is required.
 
-```text
-2026_07_03_19_36_IMG_0706.HEIC
-2026_07_03_19_36_IMG_0705.MOV
-2026_07_03_19_36_IMG_0706.AAE
-```
+## Install
 
-## Who it’s for
+Download `RatioSync-Setup.exe` from [Releases](https://github.com/GitRatio/RatioSync/releases).
+The installer copies RatioSync to your Windows user profile and creates a Start
+menu shortcut. You can also extract the portable Windows ZIP and run `RatioSync.exe`.
 
-You want a simple habit: plug the phone in every few days and get a **folder of originals** on disk — HEIC, MOV, Live Photos — named by capture time. You don’t want PhotoSync crawling Wi‑Fi forever, and you don’t want Window Explorer MTP hanging on a huge library.
+1. Leave **Set up Apple USB support** selected if Apple support is missing.
+2. Complete Apple's installer and approve administrator access if requested.
+3. Connect your iPhone with a data-capable USB cable. Unlock it and tap **Trust**.
+4. Open **My iPhone** to read device details. Choose a destination in **Backup**.
+5. Click **Back up now**, or **Auto-sync on connect**.
 
-## Quick start (Windows)
+Apple's proprietary binaries are not bundled. Setup downloads Apple's signed
+Windows iTunes installer directly from Apple, verifies its digital signature, and
+opens Apple's own installation flow. This installs iTunes as well as USB support;
+it is not a driver-only download. Apple terms apply separately. Existing Apple
+support is reused; a signed cached MSI can be repaired offline.
 
-1. Download **`iSyncLocal.exe`** from [Releases](https://github.com/pashza/isynclocal/releases)
-2. Double-click → **USB setup** once (accept UAC; then you can close iTunes)
-3. Choose a destination folder → **Save**
-4. Unlock the iPhone, tap **Trust This Computer** if asked
-5. Click **Sync now** (or **Start watching** for auto-sync on plug-in)
+## What's included
 
-That’s it. Next time, only the **diff** is copied.
+- **Midnight / Daylight** themes, logo, backup totals and a bounded activity log.
+- Original HEIC, JPG, MOV, MP4, Live Photo pairs and AAE sidecars.
+- Filename-and-size comparison, size-verified writes and reconnect/resume.
+- Bounded indexing and copy workers for large libraries; selectable 1–4 workers.
+- Stable distinct names for duplicate camera filenames from different DCIM folders.
+- Read-only local device details: model, product identifier, iOS/build, serial,
+  model number, hardware model, storage and battery when reported by the phone.
+- Serial/UDID masked by default. JSON export omits them unless explicitly revealed.
+- Cancel backup, automatic sync on connection and atomic settings/resume-state files.
+- Local Windows read-aloud for About, keyboard shortcuts and standard ttk controls.
+- RatioSync-specific update channel, SHA-256-verified downloads, restart installation
+  and a retained previous executable. It never installs old iSyncLocal releases.
 
-## Why not …?
+## Limits and privacy
 
-| Approach | Pain | iSyncLocal |
-|----------|------|------------|
-| PhotoSync / Wi‑Fi apps | Slow, flaky, always “checking” | USB (optional Apple Wi‑Fi later) |
-| File Explorer MTP | Drops, 0-byte files, huge libraries hang | Apple AFC via Mobile Device Support |
-| iTunes / Photos library | Opaque DB, hard to relocate files | Plain folder of files you own |
-| Full re-copy tools | Waste time re-transferring everything | Indexes both sides; skips matches |
+This exports the camera roll, not messages, apps, passwords or an iPhone system
+backup. iCloud-only originals must be downloaded to the phone first. No image
+conversion or rendered-edits export is performed. A filename/size match is not a
+cryptographic integrity check. Completed archive files are not deleted by sync.
+A wrong-size file at an expected destination can be replaced after download.
 
-## Features
+Phone identifiers and media are read locally. Network access is used only for
+explicit Apple setup, enabled GitHub update checks/downloads and links you open.
+Read-aloud uses installed Windows voices. No IBM credentials are bundled.
+Some device properties are unavailable on certain iOS versions; those display
+**Not reported**. Unknown models display their raw identifier rather than a guess.
 
-- **Diff backup** — indexes phone DCIM + destination; skips same name + size
-- **Never deletes** your existing backup folder contents
-- **Resume** — USB unplugged mid-run? Plug back in and continue
-- **Progress** — GUI + CLI progress while indexing and copying
-- **Watch mode** — sync automatically when the phone is connected
-- **Standalone USB** — no iTunes window needed after one-time driver/service setup
-- **Original quality** — keeps HEIC / MOV / AAE (no forced JPEG conversion)
-- **Optional `--wifi`** — Apple’s own network usbmux (after enabling Wi‑Fi sync once in iTunes/Finder)
+Configuration: `%USERPROFILE%\.ratiosync\config.toml`. The previous
+`.iphonephotosync` destination preference is read when no RatioSync config exists;
+the old config is not overwritten. Existing backups can be reused.
 
-## How the diff works
-
-```text
-Phone DCIM  ──index──┐
-                     ├── name + size compare ──► copy only missing / bad files
-Backup folder ───────┘
-```
-
-| Situation | Result |
-|-----------|--------|
-| Already on disk, same size | Skip |
-| Missing | Copy |
-| Empty / wrong size | Re-copy |
-| New empty folder | Full export |
-| Cable yanked | Resume later; finished files stay skipped |
-
-## What gets copied
-
-Photos and videos from the iPhone **camera roll (`/DCIM`)**: HEIC, JPG, PNG, MOV, MP4, DNG, Live Photo pairs, and `.AAE` edit sidecars when present.
-
-**Not included:** PhotoSync-style baked `_edited` renders (USB can’t run Photos APIs). iCloud-optimized photos that aren’t downloaded to the phone won’t appear over USB either.
-
-## Install from source
+## Develop and build (Windows, Python 3.13)
 
 ```powershell
-git clone https://github.com/pashza/isynclocal.git
-cd isynclocal
-python -m pip install -e .
-iphonephotosync setup
-iphonephotosync gui
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-build-lock.txt
+.\.venv\Scripts\python.exe -m pip install --no-deps -e .
+.\.venv\Scripts\python.exe -m pytest -q
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-exe.ps1
 ```
 
-### CLI
+Build outputs are in `dist/` and `release/`. The source ZIP includes the exact
+application source, build recipe, license notices and GPL/LGPL dependency sources.
+The build helper fetches those archives from PyPI and checks their published hashes.
+Public Windows binaries are not code-signed in this first release.
 
-```powershell
-iphonephotosync sync --dest "D:\Photos\iPhone"
-iphonephotosync watch --dest "D:\Photos\iPhone"
-iphonephotosync sync --wifi          # optional Apple Wi-Fi transport
-iphonephotosync doctor               # USB / driver health check
-```
+## License, name and credits
 
-Config: `%USERPROFILE%\.iphonephotosync\config.toml`
+RatioSync's combined distribution is **GPL-3.0-or-later**. See [LICENSE](LICENSE)
+and [COPYING](COPYING). Original iSyncLocal code remains MIT, with its notice in
+[LICENSE-iSyncLocal](LICENSE-iSyncLocal). Dependencies retain their own licenses.
+The app contains no Apple software binaries and is not affiliated with Apple.
 
-### Build the EXE yourself
+Please preserve the **RatioSync** name and credit when sharing it. Existing
+copyright/license notices must remain under the applicable licenses; keeping the
+app name on all forks is a request rather than a GPL restriction. See
+[BRANDING.md](BRANDING.md).
 
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\build-exe.ps1
-# → dist\iSyncLocal.exe
-```
-
-## Troubleshooting
-
-| Problem | Fix |
-|---------|-----|
-| App can’t see the iPhone | Unlock phone, Trust PC, run **USB setup**, try another cable/port |
-| Only works while iTunes is open | Run **USB setup** once (installs Apple Mobile Device Service) |
-| Trust dialog every time | Trust once; if stuck: iPhone → Reset Location & Privacy, then Trust again |
-| Missing recent photos | Open them on the phone so iCloud downloads originals onto the device |
-| Transfer interrupted | Sync again — completed files are skipped automatically |
-
-```powershell
-iphonephotosync doctor
-```
-
-## Development
-
-```powershell
-python -m pip install -e ".[dev]"
-python -m pytest
-```
-
-## License
-
-MIT — free to use, fork, and share. See [LICENSE](LICENSE).
-
----
-
-**Keywords:** iPhone photo transfer Windows, USB photo backup, HEIC backup, camera roll export, PhotoSync alternative, iTunes photo import alternative, local iPhone sync
+Based on [iSyncLocal](https://github.com/pashza/isynclocal), base commit `882e672`.
+RatioSync adds its own branding, interface, USB setup, device information,
+performance fixes, installer, privacy controls and update channel.

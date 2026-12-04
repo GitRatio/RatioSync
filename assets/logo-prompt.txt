@@ -1,0 +1,14 @@
+ImageGen built-in tool — RatioSync logo
+
+Initial prompt: A premium geometric R monogram built from interlocking ribbon paths,
+suggesting a phone-to-drive connection and protective sync motion. Violet/indigo
+(#7561DA, #AD9CFF) with mint (#6CE2BD), recognizable at 32px, no Apple symbols,
+no wordmark, square transparent composition, vector-like finish.
+
+Final refinement prompt: Preserve the R, circular sync ribbon, mint arrow and color
+identity. Make intended ribbon surfaces opaque, smooth and crisp; remove stray
+pixels and fragments. Preserve transparent negative space. Improve small-icon
+readability. No text, background or mockup.
+
+The master PNG was generated and refined with the built-in ImageGen tool.
+PNG display sizes and multi-resolution Windows ICO were converted from the master.

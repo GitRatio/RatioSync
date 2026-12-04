@@ -1,0 +1,13 @@
+{
+  "name": "starlette",
+  "version": "1.10.0",
+  "license": "BSD-3-Clause",
+  "project_urls": [
+    "Homepage, https://github.com/Kludex/starlette",
+    "Documentation, https://starlette.dev/",
+    "Changelog, https://starlette.dev/release-notes/",
+    "Funding, https://github.com/sponsors/Kludex",
+    "Source, https://github.com/Kludex/starlette"
+  ],
+  "source_metadata": "https://pypi.org/pypi/starlette/1.10.0/json"
+}

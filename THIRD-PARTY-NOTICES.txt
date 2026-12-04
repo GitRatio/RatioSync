@@ -1,0 +1,24 @@
+RatioSync 1.0.0
+Copyright (c) 2026 RatioSync contributors.
+
+RatioSync is free software under GPL-3.0-or-later and has no warranty.
+You may copy, modify and redistribute it under that license. See COPYING.
+The original iSyncLocal MIT notice is preserved in LICENSE-iSyncLocal.
+Original source: https://github.com/pashza/isynclocal
+Local RatioSync changes: branding, GUI, USB setup assistant, device information,
+update channel separation, bounded workers, deterministic filename collisions,
+atomic settings/state, cancellation, local speech, and user-local installer.
+
+pymobiledevice3 and pygnuutils are GPL-3.0-or-later dependencies.
+Dependency versions and original license texts are included in licenses/.
+This inventory includes the build environment; not every listed module ships.
+RatioSync source, build recipes, dependency source archives and a version lock
+are included in RatioSync-source.zip alongside this binary distribution.
+
+Apple components are NOT bundled or relicensed. The USB assistant downloads
+Apple's official signed Windows iTunes installer directly from Apple only when
+requested. That software remains separately licensed by Apple.
+Apple license: https://www.apple.com/legal/sla/docs/iTunesWindows.pdf
+
+Independent application. Apple and iPhone are trademarks of Apple Inc.
+No Apple endorsement is claimed. Device identifiers are not uploaded.

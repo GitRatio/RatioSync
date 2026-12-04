@@ -1,0 +1,22 @@
+RatioSync 1.0.0
+Your iPhone. Your originals. Your drive.
+
+INSTALL: Open RatioSync-Setup.exe, or extract the portable ZIP and open RatioSync.exe.
+The setup assistant can download Apple's signed installer directly from Apple.
+Finish Apple's installer, unlock your connected phone, and tap Trust This Computer.
+Apple iTunes and its USB components are installed; Apple software is not bundled.
+
+MY IPHONE: Read local model, iOS, serial and storage details. Identifiers are masked
+by default. An exported summary excludes identifiers unless you reveal them first.
+
+BACKUP: Choose a folder, save it, then Back up now or Auto-sync on connect.
+This is a camera-roll export, not an iPhone system backup. iCloud-only originals
+must be downloaded onto the phone. Filename/size comparison is used for skipping.
+
+THEMES: Settings offers Midnight and Daylight. About includes local Windows speech.
+UPDATES: RatioSync uses GitRatio/RatioSync releases; old iSyncLocal builds cannot
+replace this app. Network access is needed for update checks and Apple downloads.
+
+LICENSES: GPL-3.0-or-later for this distribution; original MIT and dependency
+notices are preserved. See COPYING, LICENSE-iSyncLocal and THIRD-PARTY-NOTICES.txt.
+Please keep RatioSync attribution when sharing it; see BRANDING.md.

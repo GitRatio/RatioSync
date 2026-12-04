@@ -1,0 +1,10 @@
+{
+  "name": "developer_disk_image",
+  "version": "0.3.1",
+  "license": "MIT",
+  "project_urls": [
+    "Homepage, https://github.com/doronz88/DeveloperDiskImage",
+    "Bug Reports, https://github.com/doronz88/DeveloperDiskImage/issues"
+  ],
+  "source_metadata": "https://pypi.org/pypi/developer_disk_image/0.3.1/json"
+}

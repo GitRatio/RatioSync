@@ -1,0 +1,13 @@
+{
+  "name": "pyreadline3",
+  "version": "3.5.6",
+  "license": "BSD",
+  "project_urls": [
+    "Homepage, https://github.com/pyreadline3/pyreadline3",
+    "Documentation, https://github.com/pyreadline3/pyreadline3",
+    "Repository, https://github.com/pyreadline3/pyreadline3.git",
+    "Issues, https://github.com/pyreadline3/pyreadline3/issues",
+    "Changelog, https://github.com/pyreadline3/pyreadline3/blob/master/doc/ChangeLog"
+  ],
+  "source_metadata": "https://pypi.org/pypi/pyreadline3/3.5.6/json"
+}

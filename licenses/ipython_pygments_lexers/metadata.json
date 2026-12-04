@@ -1,0 +1,9 @@
+{
+  "name": "ipython_pygments_lexers",
+  "version": "1.2.0",
+  "license": "BSD-3-Clause",
+  "project_urls": [
+    "Source, https://github.com/ipython/ipython-pygments-lexers"
+  ],
+  "source_metadata": "https://pypi.org/pypi/ipython_pygments_lexers/1.2.0/json"
+}

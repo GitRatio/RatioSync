@@ -1,0 +1,10 @@
+{
+  "name": "inquirer3",
+  "version": "0.6.1",
+  "license": "MIT",
+  "project_urls": [
+    "Documentation, https://python-inquirer3.readthedocs.io/en/latest/",
+    "Repository, https://github.com/guysalt/python-inquirer3"
+  ],
+  "source_metadata": "https://pypi.org/pypi/inquirer3/0.6.1/json"
+}

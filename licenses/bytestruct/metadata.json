@@ -1,0 +1,11 @@
+{
+  "name": "bytestruct",
+  "version": "0.2.0",
+  "license": "MIT",
+  "project_urls": [
+    "Homepage, https://github.com/doronz88/bytestruct",
+    "Documentation, https://doronz88.github.io/bytestruct/",
+    "Bug Reports, https://github.com/doronz88/bytestruct/issues"
+  ],
+  "source_metadata": "https://pypi.org/pypi/bytestruct/0.2.0/json"
+}

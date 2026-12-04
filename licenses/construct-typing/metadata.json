@@ -1,0 +1,10 @@
+{
+  "name": "construct-typing",
+  "version": "0.8.1",
+  "license": "MIT",
+  "project_urls": [
+    "Homepage, https://github.com/timrid/construct-typing",
+    "Bug Reports, https://github.com/timrid/construct-typing/issues"
+  ],
+  "source_metadata": "https://pypi.org/pypi/construct-typing/0.8.1/json"
+}

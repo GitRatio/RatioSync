@@ -1,0 +1,14 @@
+{
+  "name": "pywin32",
+  "version": "312",
+  "license": "PSF",
+  "project_urls": [
+    "Homepage, https://github.com/mhammond/pywin32",
+    "Changes, https://github.com/mhammond/pywin32/blob/main/CHANGES.md",
+    "Docs, https://mhammond.github.io/pywin32/",
+    "Bugs, https://github.com/mhammond/pywin32/issues",
+    "Support Requests, https://github.com/mhammond/pywin32/discussions",
+    "Mailing List, https://mail.python.org/mailman/listinfo/python-win32"
+  ],
+  "source_metadata": "https://pypi.org/pypi/pywin32/312/json"
+}

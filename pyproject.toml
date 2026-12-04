@@ -3,20 +3,20 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "isynclocal"
-version = "0.2.0"
+name = "ratiosync"
+version = "1.0.0"
 description = "iSyncLocal — local iPhone camera-roll backup over USB (diff sync, resume, no iTunes window)"
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
-authors = [{ name = "iSyncLocal contributors" }]
+license = { text = "GPL-3.0-or-later" }
+authors = [{ name = "RatioSync contributors" }]
 keywords = ["iphone", "photos", "usb", "backup", "afc", "heic", "sync", "isynclocal"]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Environment :: Console",
   "Environment :: Win32 (MS Windows)",
   "Intended Audience :: End Users/Desktop",
-  "License :: OSI Approved :: MIT License",
+  "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
   "Operating System :: Microsoft :: Windows",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.11",
@@ -30,15 +30,13 @@ dependencies = [
   "rich>=13",
 ]
 
-[project.urls]
-Homepage = "https://github.com/pashza/isynclocal"
-Issues = "https://github.com/pashza/isynclocal/issues"
-Releases = "https://github.com/pashza/isynclocal/releases"
 
 [project.scripts]
+ratiosync = "iphonephotosync.cli:main"
 iphonephotosync = "iphonephotosync.cli:main"
 
 [project.gui-scripts]
+ratiosync-gui = "iphonephotosync.__main__:main"
 iphonephotosync-gui = "iphonephotosync.__main__:main"
 
 [project.optional-dependencies]

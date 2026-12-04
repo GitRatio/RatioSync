@@ -1,0 +1,9 @@
+{
+  "name": "certifi",
+  "version": "2026.11.20",
+  "license": "MPL-2.0",
+  "project_urls": [
+    "Source, https://github.com/certifi/python-certifi"
+  ],
+  "source_metadata": "https://pypi.org/pypi/certifi/2026.11.20/json"
+}

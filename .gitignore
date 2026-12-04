@@ -21,3 +21,9 @@ amds-install.log
 .iphonephotosync/
 
 docs/
+
+# Local release binaries, installer checks and dependency source archives
+release/
+vendor-sources/
+*.installing
+*.previous

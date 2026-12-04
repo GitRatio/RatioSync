@@ -1,0 +1,10 @@
+{
+  "name": "pmd-pytcp",
+  "version": "0.3.9",
+  "license": "GPL-3.0-or-later",
+  "project_urls": [
+    "Homepage, https://github.com/ccie18643/PyTCP",
+    "Bug Tracker, https://github.com/ccie18643/PyTCP/issues"
+  ],
+  "source_metadata": "https://pypi.org/pypi/pmd-pytcp/0.3.9/json"
+}

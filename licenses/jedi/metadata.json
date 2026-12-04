@@ -1,0 +1,9 @@
+{
+  "name": "jedi",
+  "version": "0.20.1",
+  "license": "MIT",
+  "project_urls": [
+    "Documentation, https://jedi.readthedocs.io/en/latest/"
+  ],
+  "source_metadata": "https://pypi.org/pypi/jedi/0.20.1/json"
+}

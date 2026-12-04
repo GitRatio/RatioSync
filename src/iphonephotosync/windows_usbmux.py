@@ -47,13 +47,6 @@ def classic_amds_service_running() -> bool:
 
 def find_amds_msi() -> Path | None:
     """Locate AppleMobileDeviceSupport64.msi (often cached by Store iTunes)."""
-    known = (
-        Path(r"C:\ProgramData\Apple\Installer Cache")
-        / "Apple Mobile Device Support 16.5.0.12"
-        / "AppleMobileDeviceSupport64.msi"
-    )
-    if known.is_file():
-        return known
     cache = Path(r"C:\ProgramData\Apple\Installer Cache")
     if cache.is_dir():
         matches = sorted(cache.rglob("AppleMobileDeviceSupport64.msi"), key=lambda p: p.stat().st_mtime, reverse=True)
@@ -84,13 +77,17 @@ def install_script_path() -> Path:
     return candidates[0]
 
 
-def install_classic_amds(*, interactive: bool = True) -> tuple[bool, str]:
+def install_classic_amds(*, interactive: bool = True, download_if_missing: bool = True, on_progress=None, force_download: bool = False) -> tuple[bool, str]:
     """Install classic Apple Mobile Device Support (elevated MSI).
 
     This provides a Windows service so USB works without opening iTunes.
     """
     if os.name != "nt":
         return False, "Classic AMDS install is Windows-only."
+
+    if force_download or (download_if_missing and not classic_amds_service_installed() and find_amds_msi() is None):
+        from iphonephotosync.usb_setup import install_from_apple
+        return install_from_apple(on_progress)
 
     if classic_amds_service_installed() and classic_amds_service_running():
         return True, f"{CLASSIC_SERVICE_NAME} already installed and running"
@@ -99,6 +96,9 @@ def install_classic_amds(*, interactive: bool = True) -> tuple[bool, str]:
     script = install_script_path()
 
     if script.is_file():
+        # Do not inherit PowerShell 7's module paths into Windows PowerShell 5.1.
+        environment = os.environ.copy()
+        environment.pop("PSModulePath", None)
         # Elevated PowerShell installer (UAC prompt).
         try:
             completed = subprocess.run(
@@ -107,16 +107,24 @@ def install_classic_amds(*, interactive: bool = True) -> tuple[bool, str]:
                     "-NoProfile",
                     "-Command",
                     (
-                        "Start-Process -FilePath powershell -Verb RunAs -Wait "
-                        f"-ArgumentList '-NoProfile -ExecutionPolicy Bypass -File \"{script}\"'"
+                        "$ErrorActionPreference = 'Stop'; "
+                        "$p = Start-Process -FilePath powershell -Verb RunAs -Wait -PassThru "
+                        f"-ArgumentList '-NoProfile -ExecutionPolicy Bypass -File \"{str(script).replace(chr(39), chr(39)*2)}\"'; exit $p.ExitCode"
                     ),
                 ],
                 capture_output=True,
                 text=True,
                 check=False,
+                env=environment,
             )
         except OSError as exc:
             return False, f"Failed to launch elevated installer: {exc}"
+
+        if completed.returncode == 3010:
+            return False, "Apple USB support installed; restart Windows to finish setup."
+        if completed.returncode != 0:
+            detail = (completed.stderr or completed.stdout or "UAC cancelled or installer failed").strip()
+            return False, f"USB setup failed ({completed.returncode}): {detail}"
 
         # Give the service a moment to come up.
         for _ in range(20):
@@ -131,7 +139,7 @@ def install_classic_amds(*, interactive: bool = True) -> tuple[bool, str]:
             if usbmux_reachable():
                 return True, f"Installed {CLASSIC_SERVICE_NAME}"
             return (
-                True,
+                False,
                 f"Installed {CLASSIC_SERVICE_NAME}, but port 27015 is not open yet. "
                 "Replug the iPhone or reboot once.",
             )
@@ -143,31 +151,12 @@ def install_classic_amds(*, interactive: bool = True) -> tuple[bool, str]:
         return (
             False,
             "AppleMobileDeviceSupport64.msi not found.\n"
-            "Install Microsoft Store iTunes once (it caches the MSI), then re-run:\n"
+            "Use RatioSync USB setup to download Apple support, then re-run:\n"
             "  iphonephotosync setup",
         )
 
-    # Direct elevated msiexec fallback.
-    try:
-        subprocess.run(
-            [
-                "powershell",
-                "-NoProfile",
-                "-Command",
-                f"Start-Process msiexec -Verb RunAs -Wait -ArgumentList '/i \"{msi}\" /qn /norestart'",
-            ],
-            check=False,
-        )
-    except OSError as exc:
-        return False, f"Failed to launch msiexec: {exc}"
-
-    time.sleep(2)
-    _start_classic_service()
-    if classic_amds_service_installed() and usbmux_reachable():
-        return True, f"Installed and started {CLASSIC_SERVICE_NAME}"
-    if classic_amds_service_installed():
-        return True, f"Installed {CLASSIC_SERVICE_NAME} (start pending — wait or reboot)"
-    return False, "msiexec finished but Apple Mobile Device Support was not detected"
+    # Never run a cached installer without the signature-checking script.
+    return False, "USB repair script is missing. Reinstall RatioSync before repairing Apple support."
 
 
 def ensure_usbmux_running(wait_seconds: float = 15.0) -> tuple[bool, str]:
@@ -236,7 +225,7 @@ def ensure_usbmux_running(wait_seconds: float = 15.0) -> tuple[bool, str]:
     # 2) Not installed — tell user to run setup (do not silently depend on iTunes).
     msi = find_amds_msi()
     msi_line = f"\nMSI available at: {msi}" if msi else (
-        "\nMSI not cached yet — install Store iTunes once to download the MSI, "
+        "\nMSI not cached yet — RatioSync USB setup can download Apple support, "
         "or download Apple Mobile Device Support, then re-run setup."
     )
     return (

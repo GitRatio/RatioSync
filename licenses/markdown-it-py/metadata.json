@@ -1,0 +1,10 @@
+{
+  "name": "markdown-it-py",
+  "version": "4.3.0",
+  "license": "",
+  "project_urls": [
+    "Documentation, https://markdown-it-py.readthedocs.io",
+    "Homepage, https://github.com/executablebooks/markdown-it-py"
+  ],
+  "source_metadata": "https://pypi.org/pypi/markdown-it-py/4.3.0/json"
+}

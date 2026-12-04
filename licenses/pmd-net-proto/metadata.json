@@ -1,0 +1,10 @@
+{
+  "name": "pmd-net-proto",
+  "version": "0.0.3",
+  "license": "GPL-3.0-or-later",
+  "project_urls": [
+    "Homepage, https://github.com/ccie18643/PyTCP",
+    "Bug Tracker, https://github.com/ccie18643/PyTCP/issues"
+  ],
+  "source_metadata": "https://pypi.org/pypi/pmd-net-proto/0.0.3/json"
+}

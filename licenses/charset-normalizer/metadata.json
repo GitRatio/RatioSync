@@ -1,0 +1,12 @@
+{
+  "name": "charset-normalizer",
+  "version": "3.5.3",
+  "license": "MIT",
+  "project_urls": [
+    "Changelog, https://github.com/jawah/charset_normalizer/blob/master/CHANGELOG.md",
+    "Documentation, https://charset-normalizer.readthedocs.io/",
+    "Code, https://github.com/jawah/charset_normalizer",
+    "Issue tracker, https://github.com/jawah/charset_normalizer/issues"
+  ],
+  "source_metadata": "https://pypi.org/pypi/charset-normalizer/3.5.3/json"
+}

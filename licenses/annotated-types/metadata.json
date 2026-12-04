@@ -1,0 +1,11 @@
+{
+  "name": "annotated-types",
+  "version": "0.8.0",
+  "license": "MIT",
+  "project_urls": [
+    "Homepage, https://github.com/annotated-types/annotated-types",
+    "Source, https://github.com/annotated-types/annotated-types",
+    "Changelog, https://github.com/annotated-types/annotated-types/releases"
+  ],
+  "source_metadata": "https://pypi.org/pypi/annotated-types/0.8.0/json"
+}

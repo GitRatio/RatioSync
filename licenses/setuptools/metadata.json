@@ -1,0 +1,11 @@
+{
+  "name": "setuptools",
+  "version": "84.2.1",
+  "license": "MIT",
+  "project_urls": [
+    "Source, https://github.com/pypa/setuptools",
+    "Documentation, https://setuptools.pypa.io/",
+    "Changelog, https://setuptools.pypa.io/en/stable/history.html"
+  ],
+  "source_metadata": "https://pypi.org/pypi/setuptools/84.2.1/json"
+}

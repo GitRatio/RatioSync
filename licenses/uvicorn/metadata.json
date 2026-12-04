@@ -1,0 +1,12 @@
+{
+  "name": "uvicorn",
+  "version": "0.55.0",
+  "license": "BSD-3-Clause",
+  "project_urls": [
+    "Changelog, https://github.com/Kludex/uvicorn/releases",
+    "Funding, https://github.com/sponsors/Kludex",
+    "Homepage, https://uvicorn.dev/",
+    "Source, https://github.com/Kludex/uvicorn"
+  ],
+  "source_metadata": "https://pypi.org/pypi/uvicorn/0.55.0/json"
+}

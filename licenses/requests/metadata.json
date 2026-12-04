@@ -1,0 +1,10 @@
+{
+  "name": "requests",
+  "version": "2.34.2",
+  "license": "Apache-2.0",
+  "project_urls": [
+    "Documentation, https://requests.readthedocs.io",
+    "Source, https://github.com/psf/requests"
+  ],
+  "source_metadata": "https://pypi.org/pypi/requests/2.34.2/json"
+}

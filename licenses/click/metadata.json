@@ -1,0 +1,13 @@
+{
+  "name": "click",
+  "version": "8.5.1",
+  "license": "BSD-3-Clause",
+  "project_urls": [
+    "Changes, https://click.palletsprojects.com/page/changes/",
+    "Chat, https://discord.gg/pallets",
+    "Documentation, https://click.palletsprojects.com/",
+    "Donate, https://palletsprojects.com/donate",
+    "Source, https://github.com/pallets/click/"
+  ],
+  "source_metadata": "https://pypi.org/pypi/click/8.5.1/json"
+}

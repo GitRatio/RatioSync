@@ -1,0 +1,10 @@
+{
+  "name": "pymobiledevice3",
+  "version": "9.40.0",
+  "license": "GPL-3.0-or-later",
+  "project_urls": [
+    "Homepage, https://github.com/doronz88/pymobiledevice3",
+    "Bug Reports, https://github.com/doronz88/pymobiledevice3/issues"
+  ],
+  "source_metadata": "https://pypi.org/pypi/pymobiledevice3/9.40.0/json"
+}

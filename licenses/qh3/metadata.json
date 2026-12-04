@@ -1,0 +1,10 @@
+{
+  "name": "qh3",
+  "version": "1.9.4",
+  "license": "",
+  "project_urls": [
+    "documentation, https://qh3.readthedocs.io/",
+    "homepage, https://github.com/jawah/qh3"
+  ],
+  "source_metadata": "https://pypi.org/pypi/qh3/1.9.4/json"
+}

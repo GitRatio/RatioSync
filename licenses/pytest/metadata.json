@@ -1,0 +1,14 @@
+{
+  "name": "pytest",
+  "version": "9.2.0",
+  "license": "MIT",
+  "project_urls": [
+    "Changelog, https://docs.pytest.org/en/stable/changelog.html",
+    "Contact, https://docs.pytest.org/en/stable/contact.html",
+    "Funding, https://docs.pytest.org/en/stable/sponsor.html",
+    "Homepage, https://docs.pytest.org/en/latest/",
+    "Source, https://github.com/pytest-dev/pytest",
+    "Tracker, https://github.com/pytest-dev/pytest/issues"
+  ],
+  "source_metadata": "https://pypi.org/pypi/pytest/9.2.0/json"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "xmod",
+  "version": "1.10.0",
+  "license": "MIT",
+  "project_urls": [
+    "Homepage, https://github.com/rec/xmod",
+    "Repository, https://github.com/rec/xmod",
+    "Documentation, https://rec.github.io/xmod"
+  ],
+  "source_metadata": "https://pypi.org/pypi/xmod/1.10.0/json"
+}

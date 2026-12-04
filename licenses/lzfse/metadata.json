@@ -1,0 +1,10 @@
+{
+  "name": "lzfse",
+  "version": "0.4.2.post1",
+  "license": "MIT",
+  "project_urls": [
+    "Repository, https://github.com/m1stadev/lzfse",
+    "Bug Tracker, https://github.com/m1stadev/lzfse/issues"
+  ],
+  "source_metadata": "https://pypi.org/pypi/lzfse/0.4.2.post1/json"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "symbolicator-server",
+  "version": "0.7.0",
+  "license": "",
+  "project_urls": [
+    "Homepage, https://github.com/netanelc305/symbolicator-server",
+    "Bug Reports, https://github.com/netanelc305/symbolicator-server/issues"
+  ],
+  "source_metadata": "https://pypi.org/pypi/symbolicator-server/0.7.0/json"
+}

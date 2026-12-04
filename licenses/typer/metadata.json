@@ -1,0 +1,13 @@
+{
+  "name": "typer",
+  "version": "0.29.3",
+  "license": "MIT",
+  "project_urls": [
+    "Homepage, https://github.com/fastapi/typer",
+    "Documentation, https://typer.tiangolo.com",
+    "Repository, https://github.com/fastapi/typer",
+    "Issues, https://github.com/fastapi/typer/issues",
+    "Changelog, https://typer.tiangolo.com/release-notes/"
+  ],
+  "source_metadata": "https://pypi.org/pypi/typer/0.29.3/json"
+}

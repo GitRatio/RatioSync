@@ -15,7 +15,7 @@ from iphonephotosync.watch import watch_and_sync
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="iphonephotosync",
+        prog="ratiosync",
         description=(
             "Local iPhone camera-roll backup: plug in, index both sides, "
             "copy only the diff."

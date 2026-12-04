@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
+from collections import Counter
 import json
 import os
 from collections.abc import Callable
@@ -25,6 +27,7 @@ STATE_FILE_NAME = "state.json"
 @dataclass
 class SyncResult:
     device_name: str | None = None
+    device_udid: str | None = None
     scanned: int = 0
     skipped: int = 0
     copied: int = 0
@@ -40,17 +43,15 @@ def scan_destination(destination: Path) -> dict[str, int]:
     mapping: dict[str, int] = {}
     if not destination.is_dir():
         return mapping
-    for entry in destination.iterdir():
-        if not entry.is_file():
-            continue
-        if entry.name.endswith((".partial", ".part")):
-            continue
-        if entry.name.startswith("."):
-            continue
-        try:
-            mapping[entry.name] = entry.stat().st_size
-        except OSError:
-            continue
+    with os.scandir(destination) as entries:
+        for entry in entries:
+            if entry.name.endswith((".partial", ".part")) or entry.name.startswith("."):
+                continue
+            try:
+                if entry.is_file():
+                    mapping[entry.name] = entry.stat().st_size
+            except OSError:
+                continue
     return mapping
 
 
@@ -63,19 +64,21 @@ def plan_transfers(
     reserved: set[str] = set()
     skipped = 0
 
-    for remote in remote_files:
+    counts = Counter(dest_name_for_path(remote.path, remote.mtime).casefold() for remote in remote_files)
+    # Reserve names from the phone's stable path order, including skipped files.
+    # Two DCIM folders can contain the same original basename and capture minute.
+    for remote in sorted(remote_files, key=lambda item: str(item.path)):
         expected = dest_name_for_path(remote.path, remote.mtime)
-        existing_size = dest_sizes.get(expected)
-        if existing_size is not None and existing_size == remote.size:
-            skipped += 1
-            continue
-
-        if existing_size is not None and existing_size != remote.size:
-            dest_name = expected  # replace corrupt/empty
-        else:
-            dest_name = _unique_name(expected, dest_sizes, reserved)
+        if counts[expected.casefold()] > 1:
+            stem, extension = _split_name(expected)
+            suffix = hashlib.blake2s(str(remote.path).encode(), digest_size=4).hexdigest()
+            expected = f"{stem}_{suffix}{extension}"
+        dest_name = _unique_name(expected, {}, reserved)
         reserved.add(dest_name)
-        to_copy.append((remote, dest_name))
+        if dest_sizes.get(dest_name) == remote.size:
+            skipped += 1
+        else:
+            to_copy.append((remote, dest_name))
 
     return to_copy, skipped
 
@@ -116,7 +119,9 @@ def save_sync_state(
             for remote, dest_name in pending
         ],
     }
-    state_path(destination).write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    temp_state = state_path(destination).with_suffix(".tmp")
+    temp_state.write_text(json.dumps(payload, indent=2), encoding="utf-8")
+    os.replace(temp_state, state_path(destination))
 
 
 def clear_sync_state(destination: Path) -> None:
@@ -165,11 +170,13 @@ def _filter_still_needed(
     items: list[tuple[RemoteFile, str]],
     destination: Path,
 ) -> list[tuple[RemoteFile, str]]:
-    dest_sizes = scan_destination(destination)
     still: list[tuple[RemoteFile, str]] = []
     for remote, dest_name in items:
-        if dest_sizes.get(dest_name) == remote.size:
-            continue
+        try:
+            if (destination / dest_name).stat().st_size == remote.size:
+                continue
+        except OSError:
+            pass
         still.append((remote, dest_name))
     return still
 
@@ -208,6 +215,7 @@ async def sync_to(
             result=result,
             log=log,
         )
+        udid = result.device_udid or udid
         result.scanned = len(remote_files)
         log(
             f"Found {result.scanned} media files on phone",
@@ -381,6 +389,7 @@ async def _scan_phone(*, udid: str | None, allow_wifi: bool, result: SyncResult,
             log("Connecting…")
             client = await connect(udid=udid, allow_wifi=allow_wifi)
             result.device_name = client.device_name
+            result.device_udid = client.udid
             log(f"Connected: {client.device_name or client.udid}")
             log("Indexing phone DCIM (size + date)…", phase="scan", current=0, total=0)
 
@@ -391,6 +400,10 @@ async def _scan_phone(*, udid: str | None, allow_wifi: bool, result: SyncResult,
             files = await client.list_dcim_files(on_progress=on_stat, stat_concurrency=4)
             await client.close()
             return files
+        except asyncio.CancelledError:
+            if client is not None:
+                await client.close()
+            raise
         except Exception as exc:
             last_error = exc
             if client is not None:
@@ -422,6 +435,7 @@ async def _copy_batch(
     Permanent failures are dropped from ``remaining``. Transient USB errors raise
     after updating ``remaining`` so the caller can reconnect and resume.
     """
+    concurrency = max(1, min(int(concurrency), 8))
     semaphore = asyncio.Semaphore(concurrency)
     lock = asyncio.Lock()
     work = list(remaining)
@@ -474,7 +488,13 @@ async def _copy_batch(
                     permanently_failed.add(dest_name)
                 log(f"FAILED {remote.path}: {exc}")
 
-    await asyncio.gather(*(one(r, n) for r, n in work))
+    iterator = iter(work)
+    async def worker() -> None:
+        for remote, name in iterator:
+            if transient is not None:
+                return
+            await one(remote, name)
+    await asyncio.gather(*(worker() for _ in range(max(1, min(concurrency, len(work))))))
     still_needed = _filter_still_needed(work, destination)
     remaining[:] = [
         (remote, dest_name)

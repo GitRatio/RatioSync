@@ -1,0 +1,11 @@
+{
+  "name": "typer-injector",
+  "version": "0.3.0",
+  "license": "MIT",
+  "project_urls": [
+    "Documentation, https://github.com/BenjyWiener/typer-injector#readme",
+    "Issues, https://github.com/BenjyWiener/typer-injector/issues",
+    "Source, https://github.com/BenjyWiener/typer-injector"
+  ],
+  "source_metadata": "https://pypi.org/pypi/typer-injector/0.3.0/json"
+}

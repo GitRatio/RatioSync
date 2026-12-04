@@ -1,0 +1,10 @@
+{
+  "name": "pycrashreport",
+  "version": "2.10.0",
+  "license": "MIT",
+  "project_urls": [
+    "Homepage, https://github.com/doronz88/pycrashreport",
+    "Bug Reports, https://github.com/doronz88/pycrashreport/issues"
+  ],
+  "source_metadata": "https://pypi.org/pypi/pycrashreport/2.10.0/json"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "wcwidth",
+  "version": "0.9.6",
+  "license": "",
+  "project_urls": [
+    "Homepage, https://github.com/jquast/wcwidth"
+  ],
+  "source_metadata": "https://pypi.org/pypi/wcwidth/0.9.6/json"
+}

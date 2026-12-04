@@ -20,6 +20,8 @@ async def watch_and_sync(
     allow_wifi: bool = False,
     on_progress: ProgressCallback | None = None,
     stop_event: asyncio.Event | None = None,
+    concurrency: int = 2,
+    device_udid: str | None = None,
 ) -> None:
     """Poll usbmux for device attach and run an incremental sync per device."""
     stop = stop_event or asyncio.Event()
@@ -33,29 +35,34 @@ async def watch_and_sync(
     while not stop.is_set():
         try:
             udids = set(await list_connected_udids(allow_wifi=allow_wifi))
+            if device_udid:
+                udids &= {device_udid}
         except Exception as exc:
             log(f"Device list error: {exc}")
             udids = set()
 
         for udid in sorted(udids - seen):
-            log(f"iPhone connected ({udid}) — starting sync")
+            if stop.is_set():
+                break
+            log("iPhone connected — starting sync")
             try:
                 result: SyncResult = await sync_to(
                     destination,
                     udid=udid,
                     allow_wifi=allow_wifi,
                     on_progress=on_progress,
+                    concurrency=concurrency,
                 )
                 log(
                     f"Sync finished for {result.device_name or udid}: "
                     f"copied={result.copied} skipped={result.skipped} failed={result.failed}"
                 )
             except Exception as exc:
-                log(f"Sync failed for {udid}: {exc}")
+                log(f"Sync failed: {exc}")
             seen.add(udid)
 
         for udid in sorted(seen - udids):
-            log(f"iPhone disconnected ({udid})")
+            log("iPhone disconnected")
             seen.discard(udid)
 
         try:

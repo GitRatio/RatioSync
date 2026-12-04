@@ -1,0 +1,13 @@
+{
+  "name": "ipython",
+  "version": "9.19.1",
+  "license": "BSD-3-Clause",
+  "project_urls": [
+    "Homepage, https://ipython.org",
+    "Documentation, https://ipython.readthedocs.io/",
+    "Funding, https://jupyter.org/about#donate",
+    "Source, https://github.com/ipython/ipython",
+    "Tracker, https://github.com/ipython/ipython/issues"
+  ],
+  "source_metadata": "https://pypi.org/pypi/ipython/9.19.1/json"
+}

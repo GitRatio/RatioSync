@@ -1,0 +1,13 @@
+{
+  "name": "blessed",
+  "version": "1.53.0",
+  "license": "MIT",
+  "project_urls": [
+    "Changelog, https://blessed.readthedocs.io/en/latest/history.html",
+    "Documentation, https://blessed.readthedocs.io",
+    "Homepage, https://github.com/jquast/blessed",
+    "Issues, https://github.com/jquast/blessed/issues",
+    "Repository, https://github.com/jquast/blessed"
+  ],
+  "source_metadata": "https://pypi.org/pypi/blessed/1.53.0/json"
+}

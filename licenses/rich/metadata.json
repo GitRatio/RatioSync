@@ -1,0 +1,10 @@
+{
+  "name": "rich",
+  "version": "15.0.0",
+  "license": "MIT",
+  "project_urls": [
+    "Documentation, https://rich.readthedocs.io/en/latest/",
+    "Homepage, https://github.com/Textualize/rich"
+  ],
+  "source_metadata": "https://pypi.org/pypi/rich/15.0.0/json"
+}

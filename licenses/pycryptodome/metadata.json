@@ -1,0 +1,11 @@
+{
+  "name": "pycryptodome",
+  "version": "4.7.0",
+  "license": "BSD-2-Clause AND Unlicense AND MIT",
+  "project_urls": [
+    "Homepage, https://www.pycryptodome.org",
+    "Source, https://github.com/Legrandin/pycryptodome/",
+    "Changelog, https://www.pycryptodome.org/src/changelog"
+  ],
+  "source_metadata": "https://pypi.org/pypi/pycryptodome/4.7.0/json"
+}

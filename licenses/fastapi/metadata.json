@@ -1,0 +1,13 @@
+{
+  "name": "fastapi",
+  "version": "0.165.1",
+  "license": "MIT",
+  "project_urls": [
+    "Homepage, https://github.com/fastapi/fastapi",
+    "Documentation, https://fastapi.tiangolo.com/",
+    "Repository, https://github.com/fastapi/fastapi",
+    "Issues, https://github.com/fastapi/fastapi/issues",
+    "Changelog, https://fastapi.tiangolo.com/release-notes/"
+  ],
+  "source_metadata": "https://pypi.org/pypi/fastapi/0.165.1/json"
+}

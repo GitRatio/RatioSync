@@ -1,0 +1,10 @@
+{
+  "name": "asttokens",
+  "version": "3.0.2",
+  "license": "Apache 2.0",
+  "project_urls": [
+    "Documentation, https://asttokens.readthedocs.io/en/latest/index.html",
+    "Issue Tracker, https://github.com/gristlabs/asttokens/issues"
+  ],
+  "source_metadata": "https://pypi.org/pypi/asttokens/3.0.2/json"
+}

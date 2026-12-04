@@ -1,0 +1,10 @@
+{
+  "name": "packaging",
+  "version": "26.4",
+  "license": "Apache-2.0 OR BSD-2-Clause",
+  "project_urls": [
+    "Documentation, https://packaging.pypa.io/",
+    "Source, https://github.com/pypa/packaging"
+  ],
+  "source_metadata": "https://pypi.org/pypi/packaging/26.4/json"
+}

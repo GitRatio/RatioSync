@@ -1,0 +1,11 @@
+{
+  "name": "idna",
+  "version": "3.21",
+  "license": "BSD-3-Clause",
+  "project_urls": [
+    "Changelog, https://github.com/kjd/idna/blob/master/HISTORY.md",
+    "Issue tracker, https://github.com/kjd/idna/issues",
+    "Source, https://github.com/kjd/idna"
+  ],
+  "source_metadata": "https://pypi.org/pypi/idna/3.21/json"
+}

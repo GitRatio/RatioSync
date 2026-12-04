@@ -1,0 +1,10 @@
+{
+  "name": "srptools",
+  "version": "2.0.0",
+  "license": "BSD-3-Clause",
+  "project_urls": [
+    "Homepage, https://github.com/idlesign/srptools",
+    "Documentation, https://srptools.readthedocs.io/"
+  ],
+  "source_metadata": "https://pypi.org/pypi/srptools/2.0.0/json"
+}

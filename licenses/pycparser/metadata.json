@@ -1,0 +1,9 @@
+{
+  "name": "pycparser",
+  "version": "3.12",
+  "license": "BSD-3-Clause",
+  "project_urls": [
+    "Homepage, https://github.com/eliben/pycparser"
+  ],
+  "source_metadata": "https://pypi.org/pypi/pycparser/3.12/json"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "construct",
+  "version": "2.10.70",
+  "license": "MIT",
+  "project_urls": [
+    "Source, https://github.com/construct/construct",
+    "Documentation, https://construct.readthedocs.io/en/latest/",
+    "Issues, https://github.com/construct/construct/issues"
+  ],
+  "source_metadata": "https://pypi.org/pypi/construct/2.10.70/json"
+}

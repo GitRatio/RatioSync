@@ -1,0 +1,11 @@
+{
+  "name": "arrow",
+  "version": "1.4.0",
+  "license": "",
+  "project_urls": [
+    "Documentation, https://arrow.readthedocs.io",
+    "Issues, https://github.com/arrow-py/arrow/issues",
+    "Source, https://github.com/arrow-py/arrow"
+  ],
+  "source_metadata": "https://pypi.org/pypi/arrow/1.4.0/json"
+}

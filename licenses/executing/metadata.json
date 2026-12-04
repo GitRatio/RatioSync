@@ -1,0 +1,10 @@
+{
+  "name": "executing",
+  "version": "2.3.0",
+  "license": "MIT",
+  "project_urls": [
+    "Homepage, https://github.com/alexmojaki/executing",
+    "Repository, https://github.com/alexmojaki/executing"
+  ],
+  "source_metadata": "https://pypi.org/pypi/executing/2.3.0/json"
+}

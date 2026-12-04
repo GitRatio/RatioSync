@@ -475,7 +475,6 @@ class App(ttk.Frame):
         self.notebook.select(self.backup_tab)
         self._set_status('Indexing your iPhone…')
         def worker():
-            from iphonephotosync.sync import sync_to
             loop = asyncio.new_event_loop()
             self._loop = loop
             def progress(phase, current, total, message):
@@ -488,6 +487,7 @@ class App(ttk.Frame):
                     if phase == 'scan': self._changes['indexed'] = current
                     elif phase == 'copy': self._changes['copied'] = current
             try:
+                from iphonephotosync.sync import sync_to
                 self._task = loop.create_task(sync_to(destination, udid=udid, concurrency=concurrency, on_structured=progress))
                 self._post(self._controls)
                 result = loop.run_until_complete(self._task)
@@ -541,13 +541,13 @@ class App(ttk.Frame):
         self._cfg.watch = True
         save_config(self._cfg)
         def worker():
-            from iphonephotosync.watch import watch_and_sync
             loop = asyncio.new_event_loop()
             self._watch_loop = loop
             self._watch_stop = asyncio.Event()
             if self._watch_stop_requested:
                 self._watch_stop.set()
             try:
+                from iphonephotosync.watch import watch_and_sync
                 loop.run_until_complete(watch_and_sync(destination, device_udid=udid, concurrency=concurrency,
                     stop_event=self._watch_stop, on_progress=lambda message: (self._append(message), self._set_status(message[:150]))))
             except Exception as exc:

@@ -70,6 +70,7 @@ python -m venv .venv
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-exe.ps1
 ```
 
+The build also runs an offline self-test of the modules inside the packaged EXE.
 Build outputs are in `dist/` and `release/`. The source ZIP includes the exact
 application source, build recipe, license notices and GPL/LGPL dependency sources.
 The build helper fetches those archives from PyPI and checks their published hashes.

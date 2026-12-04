@@ -135,3 +135,20 @@ def test_cancel_during_phone_index_closes_connection():
         with pytest.raises(asyncio.CancelledError):
             asyncio.run(_scan_phone(udid='fake',allow_wifi=False,result=SyncResult(),log=lambda *a,**k:None))
     client.close.assert_awaited_once()
+
+def test_offline_entry_diagnostic_writes_module_results(tmp_path):
+    import sys
+    import json
+    from iphonephotosync.__main__ import main
+    report=tmp_path/'imports.json'
+    with patch.object(sys,'argv',['RatioSync','--self-test',str(report)]):
+        with pytest.raises(SystemExit) as result:
+            main()
+    assert result.value.code == 0
+    assert all(value=='OK' for value in json.loads(report.read_text()).values())
+
+def test_windowed_version_command_does_not_require_console():
+    import sys
+    from iphonephotosync.__main__ import main
+    with patch.object(sys,'argv',['RatioSync','--version']), patch.object(sys,'stdout',None):
+        main()

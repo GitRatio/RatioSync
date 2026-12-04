@@ -1,0 +1,46 @@
+name: Upload verified RatioSync release
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Successful Windows build run to publish'
+        required: true
+        default: '47438124777'
+permissions:
+  contents: write
+  actions: read
+jobs:
+  upload:
+    runs-on: windows-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Validate source build and draft release
+        shell: pwsh
+        run: |
+          $build = gh api 'repos/${{ github.repository }}/actions/runs/${{ inputs.run_id }}' | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0) { throw 'Cannot read build metadata.' }
+          if ($build.conclusion -ne 'success' -or $build.head_sha -ne 'f987b1e5b7082df2e28be6307146d0a1e18404a8') { throw 'Build did not pass for the approved RatioSync 1.0.0 source commit.' }
+          $release = gh api 'repos/${{ github.repository }}/releases/tags/v1.0.0' | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or -not $release.draft -or $release.target_commitish -ne $build.head_sha) { throw 'Expected the matching draft release.' }
+      - uses: actions/download-artifact@v4
+        with:
+          name: RatioSync-Windows
+          path: release
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.run_id }}
+      - name: Verify SHA-256 and upload artifacts
+        shell: pwsh
+        run: |
+          $expectedNames = @('RatioSync-Setup.exe','RatioSync-1.0.0-windows-x64.zip','RatioSync-source.zip')
+          $lines = Get-Content -LiteralPath 'release/RatioSync-SHA256SUMS.txt'
+          if ($lines.Count -ne 3) { throw 'Expected three file hashes.' }
+          foreach ($line in $lines) {
+            $entry = $line -split '\s+', 2
+            if ($entry.Count -ne 2 -or $entry[1] -notin $expectedNames) { throw 'Unexpected hash entry.' }
+            $actual = (Get-FileHash -LiteralPath (Join-Path 'release' $entry[1]) -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($actual -ne $entry[0].ToLowerInvariant()) { throw "Checksum mismatch for $($entry[1])" }
+            Write-Host "Verified $($entry[1])"
+          }
+          gh release upload v1.0.0 release/RatioSync-Setup.exe release/RatioSync-1.0.0-windows-x64.zip release/RatioSync-source.zip release/RatioSync-SHA256SUMS.txt --repo '${{ github.repository }}' --clobber
+          if ($LASTEXITCODE -ne 0) { throw 'Release upload failed.' }
